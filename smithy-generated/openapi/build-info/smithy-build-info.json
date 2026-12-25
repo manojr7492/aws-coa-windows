@@ -1,0 +1,1170 @@
+{
+    "metadata": {
+        "validators": [
+            {
+                "name": "EmitEachSelector",
+                "id": "OperationMissingDocumentation",
+                "message": "Every public operation must have documentation (a /// doc comment).",
+                "configuration": {
+                    "selector": "operation :not([trait|documentation])"
+                }
+            },
+            {
+                "name": "EmitEachSelector",
+                "id": "OperationMissingExamples",
+                "message": "Every public operation must have an @examples trait.",
+                "configuration": {
+                    "selector": "operation :not([trait|examples])"
+                }
+            },
+            {
+                "name": "EmitEachSelector",
+                "id": "StructureMissingDocumentation",
+                "message": "Every domain structure must have documentation (a /// doc comment). Synthesized @input/@output wrappers are exempt.",
+                "configuration": {
+                    "selector": "structure :not([trait|documentation]) :not([trait|input]) :not([trait|output])"
+                }
+            },
+            {
+                "name": "EmitEachSelector",
+                "id": "MemberMissingDocumentation",
+                "message": "Every structure member must have documentation (a /// doc comment) unless its target type is itself documented. Otherwise it renders blank in the API reference.",
+                "configuration": {
+                    "selector": "structure > member :not([trait|documentation]) :not(:test(> [trait|documentation]))"
+                }
+            },
+            {
+                "name": "EmitEachSelector",
+                "id": "EnumMissingDocumentation",
+                "message": "Every enum must have documentation (a /// doc comment).",
+                "configuration": {
+                    "selector": "[id|namespace^=com.amazon.semanticcontext] :is(enum) :not([trait|documentation])"
+                }
+            },
+            {
+                "name": "EmitEachSelector",
+                "id": "EnumValueMissingDocumentation",
+                "message": "Every enum value must have documentation (a /// doc comment) so it is described in the API reference.",
+                "configuration": {
+                    "selector": "[id|namespace^=com.amazon.semanticcontext] :is(enum) > member :not([trait|documentation])"
+                }
+            },
+            {
+                "name": "EmitEachSelector",
+                "id": "InputStringMissingLength",
+                "message": "Every input-reachable string member must have @length on the member or its target (enums excepted; @pattern alone is not enough).",
+                "configuration": {
+                    "selector": "operation[id|namespace^=com.amazon.semanticcontext] -[input]-> structure ~> member :test(> string :not(enum) :not([trait|enum]) :not([trait|length])) :not([trait|length])"
+                }
+            },
+            {
+                "name": "EmitEachSelector",
+                "id": "InputNumberMissingRange",
+                "message": "Every input-reachable numeric member must have @range with both min and max on the member or its target (a member-level @range replaces the target's).",
+                "configuration": {
+                    "selector": "operation[id|namespace^=com.amazon.semanticcontext] -[input]-> structure ~> member :not([id='com.amazon.semanticcontext.datalayer#KBSearchInput$minScore']) :test(> number :not(intEnum)) :not([trait|range|min] [trait|range|max]) :not(:not([trait|range]) :test(> [trait|range|min] [trait|range|max]))"
+                }
+            },
+            {
+                "name": "EmitEachSelector",
+                "id": "InputCollectionMissingLength",
+                "message": "Every input-reachable list or map member must have @length on the member or its target.",
+                "configuration": {
+                    "selector": "operation[id|namespace^=com.amazon.semanticcontext] -[input]-> structure ~> member :test(> :is(list, map) :not([trait|length])) :not([trait|length])"
+                }
+            },
+            {
+                "name": "EmitEachSelector",
+                "id": "InputBlobMissingLength",
+                "message": "Every input-reachable blob member must have @length on the member or its target.",
+                "configuration": {
+                    "selector": "operation[id|namespace^=com.amazon.semanticcontext] -[input]-> structure ~> member :test(> blob :not([trait|length])) :not([trait|length])"
+                }
+            },
+            {
+                "name": "EmitEachSelector",
+                "id": "InputDocumentNotAllowlisted",
+                "message": "Input-reachable document members are free-form JSON that no model constraint bounds. Tag the member @tags([\"bounded-at-runtime\"]) only once its handler enforces a size cap, and say so in its doc comment.",
+                "configuration": {
+                    "selector": "operation[id|namespace^=com.amazon.semanticcontext] -[input]-> structure ~> member :test(> document) :not([trait|tags|(values)='bounded-at-runtime'])"
+                }
+            },
+            {
+                "name": "EmitEachSelector",
+                "id": "UnauthenticatedOperation",
+                "message": "Only the HealthCheck liveness probe may opt out of authentication; remove @optionalAuth / @auth([]) from this shape.",
+                "configuration": {
+                    "selector": "[id|namespace^=com.amazon.semanticcontext] :is(operation, service) :not([id=com.amazon.semanticcontext#HealthCheck]) :is([trait|optionalAuth], [trait|auth|(length)=0])"
+                }
+            }
+        ]
+    },
+    "operationShapeIds": [
+        "com.amazon.semanticcontext#GetSystemHealth",
+        "com.amazon.semanticcontext#HealthCheck",
+        "com.amazon.semanticcontext.datalayer#DescribeSchema",
+        "com.amazon.semanticcontext.datalayer#GraphTraverse",
+        "com.amazon.semanticcontext.datalayer#KBSearch",
+        "com.amazon.semanticcontext.datalayer#Query",
+        "com.amazon.semanticcontext.datalayer#RunSparqlQuery",
+        "com.amazon.semanticcontext.datalayer#TranslateSPARQL",
+        "com.amazon.semanticcontext.grant#CreateGrant",
+        "com.amazon.semanticcontext.grant#CreatePlatformGrant",
+        "com.amazon.semanticcontext.grant#DeleteGrant",
+        "com.amazon.semanticcontext.grant#DeletePlatformGrant",
+        "com.amazon.semanticcontext.grant#ListNamespaceGrants",
+        "com.amazon.semanticcontext.grant#ListPlatformGrants",
+        "com.amazon.semanticcontext.grant#ListPrincipalGrants",
+        "com.amazon.semanticcontext.graphstudio#ApplyStudioChanges",
+        "com.amazon.semanticcontext.graphstudio#ApplyStudioChangeSet",
+        "com.amazon.semanticcontext.graphstudio#CheckStudioQuestion",
+        "com.amazon.semanticcontext.graphstudio#DeleteStudioQuestion",
+        "com.amazon.semanticcontext.graphstudio#DiscardStudioChangeSet",
+        "com.amazon.semanticcontext.graphstudio#GetStudioAcceptPreview",
+        "com.amazon.semanticcontext.graphstudio#GetStudioChecks",
+        "com.amazon.semanticcontext.graphstudio#GetStudioDraft",
+        "com.amazon.semanticcontext.graphstudio#GetStudioGraph",
+        "com.amazon.semanticcontext.graphstudio#GetStudioTerm",
+        "com.amazon.semanticcontext.graphstudio#ListStudioChangeSets",
+        "com.amazon.semanticcontext.graphstudio#ListStudioEvents",
+        "com.amazon.semanticcontext.graphstudio#ListStudioHistory",
+        "com.amazon.semanticcontext.graphstudio#ListStudioQuestions",
+        "com.amazon.semanticcontext.graphstudio#OpenStudioDraft",
+        "com.amazon.semanticcontext.graphstudio#PreviewStudioChangeSet",
+        "com.amazon.semanticcontext.graphstudio#PutStudioQuestion",
+        "com.amazon.semanticcontext.graphstudio#RebaseStudioDraft",
+        "com.amazon.semanticcontext.graphstudio#RedoStudioChange",
+        "com.amazon.semanticcontext.graphstudio#RunStudioQuery",
+        "com.amazon.semanticcontext.graphstudio#SearchStudioTerms",
+        "com.amazon.semanticcontext.graphstudio#SendStudioMessage",
+        "com.amazon.semanticcontext.graphstudio#SuggestStudioQuestions",
+        "com.amazon.semanticcontext.graphstudio#UndoStudioChange",
+        "com.amazon.semanticcontext.metric#BulkDeleteMetrics",
+        "com.amazon.semanticcontext.metric#CompileMetrics",
+        "com.amazon.semanticcontext.metric#CreateMetric",
+        "com.amazon.semanticcontext.metric#DeleteMetric",
+        "com.amazon.semanticcontext.metric#DeleteSegment",
+        "com.amazon.semanticcontext.metric#EvaluateMetrics",
+        "com.amazon.semanticcontext.metric#ExportMetrics",
+        "com.amazon.semanticcontext.metric#ExportOsi",
+        "com.amazon.semanticcontext.metric#GetEvaluateCatalog",
+        "com.amazon.semanticcontext.metric#GetImportJob",
+        "com.amazon.semanticcontext.metric#GetMetric",
+        "com.amazon.semanticcontext.metric#GetOsiUploadUrl",
+        "com.amazon.semanticcontext.metric#GetSegment",
+        "com.amazon.semanticcontext.metric#ImportMetrics",
+        "com.amazon.semanticcontext.metric#ImportOsi",
+        "com.amazon.semanticcontext.metric#ListMetrics",
+        "com.amazon.semanticcontext.metric#ListSegments",
+        "com.amazon.semanticcontext.metric#UpdateMetric",
+        "com.amazon.semanticcontext.metric#ValidateMetric",
+        "com.amazon.semanticcontext.namespace#CreateNamespace",
+        "com.amazon.semanticcontext.namespace#DeleteNamespace",
+        "com.amazon.semanticcontext.namespace#GetNamespace",
+        "com.amazon.semanticcontext.namespace#ListNamespaces",
+        "com.amazon.semanticcontext.namespace#UpdateNamespace",
+        "com.amazon.semanticcontext.namespace#UpdateNamespaceStatus",
+        "com.amazon.semanticcontext.ontologygraph#DeleteOntology",
+        "com.amazon.semanticcontext.ontologygraph#DeployOntologyVersion",
+        "com.amazon.semanticcontext.ontologygraph#DownloadOntology",
+        "com.amazon.semanticcontext.ontologygraph#FetchOntology",
+        "com.amazon.semanticcontext.ontologygraph#GetGraphClass",
+        "com.amazon.semanticcontext.ontologygraph#GetGraphDatatypeProperty",
+        "com.amazon.semanticcontext.ontologygraph#GetGraphObjectProperty",
+        "com.amazon.semanticcontext.ontologygraph#GetIngestStatus",
+        "com.amazon.semanticcontext.ontologygraph#GetOntology",
+        "com.amazon.semanticcontext.ontologygraph#GetOntologyDeployment",
+        "com.amazon.semanticcontext.ontologygraph#GetOntologyOverview",
+        "com.amazon.semanticcontext.ontologygraph#GetOntologyUploadUrl",
+        "com.amazon.semanticcontext.ontologygraph#GetOntologyVersion",
+        "com.amazon.semanticcontext.ontologygraph#GraphSearch",
+        "com.amazon.semanticcontext.ontologygraph#IngestOntologyFromS3",
+        "com.amazon.semanticcontext.ontologygraph#ListOntologies",
+        "com.amazon.semanticcontext.ontologygraph#ListOntologyVersions",
+        "com.amazon.semanticcontext.ontologygraph#UploadOntology",
+        "com.amazon.semanticcontext.ontologyinduction#AcceptProposal",
+        "com.amazon.semanticcontext.ontologyinduction#CancelProposal",
+        "com.amazon.semanticcontext.ontologyinduction#CompileConstraints",
+        "com.amazon.semanticcontext.ontologyinduction#CreateRule",
+        "com.amazon.semanticcontext.ontologyinduction#DeleteRule",
+        "com.amazon.semanticcontext.ontologyinduction#DraftRule",
+        "com.amazon.semanticcontext.ontologyinduction#DryRunRules",
+        "com.amazon.semanticcontext.ontologyinduction#GetDryRunRulesJob",
+        "com.amazon.semanticcontext.ontologyinduction#GetInductionJob",
+        "com.amazon.semanticcontext.ontologyinduction#GetInferConstraintsJob",
+        "com.amazon.semanticcontext.ontologyinduction#GetInferRulesJob",
+        "com.amazon.semanticcontext.ontologyinduction#GetProposal",
+        "com.amazon.semanticcontext.ontologyinduction#GetProposalUploadUrls",
+        "com.amazon.semanticcontext.ontologyinduction#GetProposalValidationJob",
+        "com.amazon.semanticcontext.ontologyinduction#GetRule",
+        "com.amazon.semanticcontext.ontologyinduction#GetRuleImportJob",
+        "com.amazon.semanticcontext.ontologyinduction#GetRuleTurtle",
+        "com.amazon.semanticcontext.ontologyinduction#GetRuleUploadUrl",
+        "com.amazon.semanticcontext.ontologyinduction#ImportRules",
+        "com.amazon.semanticcontext.ontologyinduction#InferConstraints",
+        "com.amazon.semanticcontext.ontologyinduction#InferRules",
+        "com.amazon.semanticcontext.ontologyinduction#ListFoundationalOntologies",
+        "com.amazon.semanticcontext.ontologyinduction#ListInducedDatasources",
+        "com.amazon.semanticcontext.ontologyinduction#ListInductionJobs",
+        "com.amazon.semanticcontext.ontologyinduction#ListProposals",
+        "com.amazon.semanticcontext.ontologyinduction#ListRules",
+        "com.amazon.semanticcontext.ontologyinduction#LoadFoundationalOntology",
+        "com.amazon.semanticcontext.ontologyinduction#PublishRules",
+        "com.amazon.semanticcontext.ontologyinduction#RejectProposals",
+        "com.amazon.semanticcontext.ontologyinduction#RepairProposalDatatypes",
+        "com.amazon.semanticcontext.ontologyinduction#StartInduction",
+        "com.amazon.semanticcontext.ontologyinduction#UpdateProposal",
+        "com.amazon.semanticcontext.ontologyinduction#UpdateRule",
+        "com.amazon.semanticcontext.ontologyinduction#ValidateProposal",
+        "com.amazon.semanticcontext.role#GetNamespaceRole",
+        "com.amazon.semanticcontext.role#ListNamespaceRoles",
+        "com.amazon.semanticcontext.role#ListPlatformRoles",
+        "com.amazon.semanticcontext.unifiedsources#ApproveSource",
+        "com.amazon.semanticcontext.unifiedsources#CreateSource",
+        "com.amazon.semanticcontext.unifiedsources#DeleteSource",
+        "com.amazon.semanticcontext.unifiedsources#GetSource",
+        "com.amazon.semanticcontext.unifiedsources#GetSourceScanJob",
+        "com.amazon.semanticcontext.unifiedsources#GetSourceTable",
+        "com.amazon.semanticcontext.unifiedsources#GetSourceUploadUrls",
+        "com.amazon.semanticcontext.unifiedsources#KeepRescanRemoval",
+        "com.amazon.semanticcontext.unifiedsources#ListSources",
+        "com.amazon.semanticcontext.unifiedsources#ListSourceScanJobs",
+        "com.amazon.semanticcontext.unifiedsources#ListSourceTables",
+        "com.amazon.semanticcontext.unifiedsources#PutSourceEventRescan",
+        "com.amazon.semanticcontext.unifiedsources#PutSourceRescanSchedule",
+        "com.amazon.semanticcontext.unifiedsources#RejectSource",
+        "com.amazon.semanticcontext.unifiedsources#RescanSource",
+        "com.amazon.semanticcontext.unifiedsources#ReviewSourceColumn",
+        "com.amazon.semanticcontext.unifiedsources#ReviewSourceTable",
+        "com.amazon.semanticcontext.unifiedsources#StopSourceIngestion",
+        "com.amazon.semanticcontext.unifiedsources#UpdateSourceColumnMetadata",
+        "com.amazon.semanticcontext.unifiedsources#UpdateSourceMetadata",
+        "com.amazon.semanticcontext.unifiedsources#UpdateSourceTableKeys",
+        "com.amazon.semanticcontext.unifiedsources#UpdateSourceTableMetadata"
+    ],
+    "projection": {
+        "abstract": false,
+        "imports": [],
+        "plugins": {
+            "openapi": {
+                "service": "com.amazon.semanticcontext.datalayer#DataLayerService"
+            }
+        },
+        "transforms": []
+    },
+    "projectionName": "openapi-data-layer",
+    "resourceShapeIds": [],
+    "serviceShapeIds": [
+        "com.amazon.semanticcontext#ControlPlaneService",
+        "com.amazon.semanticcontext.datalayer#DataLayerService"
+    ],
+    "traitDefNames": [
+        "aws.api#arn",
+        "aws.api#arnReference",
+        "aws.api#awsChunked",
+        "aws.api#clientDiscoveredEndpoint",
+        "aws.api#clientEndpointDiscovery",
+        "aws.api#clientEndpointDiscoveryId",
+        "aws.api#controlPlane",
+        "aws.api#data",
+        "aws.api#dataPlane",
+        "aws.api#service",
+        "aws.api#tagEnabled",
+        "aws.api#taggable",
+        "aws.apigateway#apiKeySource",
+        "aws.apigateway#authorizer",
+        "aws.apigateway#authorizers",
+        "aws.apigateway#integration",
+        "aws.apigateway#mockIntegration",
+        "aws.apigateway#requestValidator",
+        "aws.auth#cognitoUserPools",
+        "aws.auth#sigv4",
+        "aws.auth#sigv4a",
+        "aws.auth#unsignedPayload",
+        "aws.customizations#s3UnwrappedXmlOutput",
+        "aws.protocols#awsJson1_0",
+        "aws.protocols#awsJson1_1",
+        "aws.protocols#awsQuery",
+        "aws.protocols#awsQueryCompatible",
+        "aws.protocols#awsQueryError",
+        "aws.protocols#ec2Query",
+        "aws.protocols#ec2QueryName",
+        "aws.protocols#httpChecksum",
+        "aws.protocols#restJson1",
+        "aws.protocols#restXml",
+        "smithy.api#addedDefault",
+        "smithy.api#auth",
+        "smithy.api#authDefinition",
+        "smithy.api#box",
+        "smithy.api#clientOptional",
+        "smithy.api#cors",
+        "smithy.api#default",
+        "smithy.api#deprecated",
+        "smithy.api#documentation",
+        "smithy.api#endpoint",
+        "smithy.api#enum",
+        "smithy.api#enumValue",
+        "smithy.api#error",
+        "smithy.api#eventHeader",
+        "smithy.api#eventPayload",
+        "smithy.api#examples",
+        "smithy.api#externalDocumentation",
+        "smithy.api#hostLabel",
+        "smithy.api#http",
+        "smithy.api#httpApiKeyAuth",
+        "smithy.api#httpBasicAuth",
+        "smithy.api#httpBearerAuth",
+        "smithy.api#httpChecksumRequired",
+        "smithy.api#httpDigestAuth",
+        "smithy.api#httpError",
+        "smithy.api#httpHeader",
+        "smithy.api#httpLabel",
+        "smithy.api#httpPayload",
+        "smithy.api#httpPrefixHeaders",
+        "smithy.api#httpQuery",
+        "smithy.api#httpQueryParams",
+        "smithy.api#httpResponseCode",
+        "smithy.api#idempotencyToken",
+        "smithy.api#idempotent",
+        "smithy.api#idRef",
+        "smithy.api#input",
+        "smithy.api#internal",
+        "smithy.api#jsonName",
+        "smithy.api#length",
+        "smithy.api#longPoll",
+        "smithy.api#mediaType",
+        "smithy.api#mixin",
+        "smithy.api#nestedProperties",
+        "smithy.api#noReplace",
+        "smithy.api#notProperty",
+        "smithy.api#optionalAuth",
+        "smithy.api#output",
+        "smithy.api#paginated",
+        "smithy.api#pattern",
+        "smithy.api#private",
+        "smithy.api#property",
+        "smithy.api#protocolDefinition",
+        "smithy.api#range",
+        "smithy.api#readonly",
+        "smithy.api#recommended",
+        "smithy.api#references",
+        "smithy.api#requestCompression",
+        "smithy.api#required",
+        "smithy.api#requiresLength",
+        "smithy.api#resourceIdentifier",
+        "smithy.api#retryable",
+        "smithy.api#sensitive",
+        "smithy.api#since",
+        "smithy.api#sparse",
+        "smithy.api#streaming",
+        "smithy.api#suppress",
+        "smithy.api#tags",
+        "smithy.api#timestampFormat",
+        "smithy.api#title",
+        "smithy.api#trait",
+        "smithy.api#traitValidators",
+        "smithy.api#uniqueItems",
+        "smithy.api#unitType",
+        "smithy.api#unstable",
+        "smithy.api#xmlAttribute",
+        "smithy.api#xmlFlattened",
+        "smithy.api#xmlName",
+        "smithy.api#xmlNamespace",
+        "smithy.openapi#specificationExtension",
+        "smithy.protocols#rpcv2Cbor"
+    ],
+    "traitNames": [
+        "aws.api#arnReference",
+        "aws.apigateway#authorizer",
+        "aws.apigateway#authorizers",
+        "aws.protocols#restJson1",
+        "smithy.api#authDefinition",
+        "smithy.api#box",
+        "smithy.api#cors",
+        "smithy.api#default",
+        "smithy.api#deprecated",
+        "smithy.api#documentation",
+        "smithy.api#enum",
+        "smithy.api#enumValue",
+        "smithy.api#error",
+        "smithy.api#examples",
+        "smithy.api#externalDocumentation",
+        "smithy.api#http",
+        "smithy.api#httpBearerAuth",
+        "smithy.api#httpError",
+        "smithy.api#httpLabel",
+        "smithy.api#httpPayload",
+        "smithy.api#httpQuery",
+        "smithy.api#httpResponseCode",
+        "smithy.api#idempotencyToken",
+        "smithy.api#idempotent",
+        "smithy.api#idRef",
+        "smithy.api#input",
+        "smithy.api#internal",
+        "smithy.api#length",
+        "smithy.api#mixin",
+        "smithy.api#notProperty",
+        "smithy.api#optionalAuth",
+        "smithy.api#output",
+        "smithy.api#paginated",
+        "smithy.api#pattern",
+        "smithy.api#private",
+        "smithy.api#protocolDefinition",
+        "smithy.api#range",
+        "smithy.api#readonly",
+        "smithy.api#recommended",
+        "smithy.api#required",
+        "smithy.api#retryable",
+        "smithy.api#sensitive",
+        "smithy.api#sparse",
+        "smithy.api#suppress",
+        "smithy.api#tags",
+        "smithy.api#title",
+        "smithy.api#trait",
+        "smithy.api#traitValidators",
+        "smithy.api#uniqueItems",
+        "smithy.api#unitType",
+        "smithy.api#unstable"
+    ],
+    "validationEvents": [
+        {
+            "id": "HttpMethodSemantics.MissingIdempotentTrait",
+            "severity": "WARNING",
+            "shapeId": "com.amazon.semanticcontext.unifiedsources#UpdateSourceMetadata",
+            "message": "This operation uses the `PUT` method in the `http` trait, but is not marked with the idempotent trait",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/unified-sources.smithy",
+            "line": 1967,
+            "column": 1
+        },
+        {
+            "id": "HttpMethodSemantics.MissingIdempotentTrait",
+            "severity": "WARNING",
+            "shapeId": "com.amazon.semanticcontext.unifiedsources#DeleteSource",
+            "message": "This operation uses the `DELETE` method in the `http` trait, but is not marked with the idempotent trait",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/unified-sources.smithy",
+            "line": 1820,
+            "column": 1
+        },
+        {
+            "id": "IdempotencyTokenIgnored",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.grant#CreateGrantRequest$clientToken",
+            "message": "The `idempotencyToken` trait only has an effect when applied to a top-level operation input member, but it was applied and ignored in the following contexts: {member target: [com.amazon.semanticcontext.grant#CreateGrantInput$body]}",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/grant.smithy",
+            "line": 132,
+            "column": 5
+        },
+        {
+            "id": "IdempotencyTokenIgnored",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.unifiedsources#CreateSourceInput$clientToken",
+            "message": "The `idempotencyToken` trait only has an effect when applied to a top-level operation input member, but it was applied and ignored in the following contexts: {member target: [com.amazon.semanticcontext.unifiedsources#CreateSourceOperationInput$body]}",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/unified-sources.smithy",
+            "line": 1422,
+            "column": 5
+        },
+        {
+            "id": "IdempotencyTokenIgnored",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.grant#CreatePlatformGrantRequest$clientToken",
+            "message": "The `idempotencyToken` trait only has an effect when applied to a top-level operation input member, but it was applied and ignored in the following contexts: {member target: [com.amazon.semanticcontext.grant#CreatePlatformGrantInput$body]}",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/grant.smithy",
+            "line": 229,
+            "column": 5
+        },
+        {
+            "id": "OperationNameAmbiguity",
+            "severity": "WARNING",
+            "shapeId": "com.amazon.semanticcontext.grant#CreatePlatformGrantRequest",
+            "message": "The name of this shape implies that it is the input of com.amazon.semanticcontext.grant#CreatePlatformGrant, but that operation uses com.amazon.semanticcontext.grant#CreatePlatformGrantInput for input. This kind of ambiguity can confuse developers calling this operation and can cause issues in code generators that use similar naming conventions to generate input types.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/grant.smithy",
+            "line": 207,
+            "column": 1
+        },
+        {
+            "id": "OperationNameAmbiguity",
+            "severity": "WARNING",
+            "shapeId": "com.amazon.semanticcontext.unifiedsources#CreateSourceInput",
+            "message": "The name of this shape implies that it is the input of com.amazon.semanticcontext.unifiedsources#CreateSource, but that operation uses com.amazon.semanticcontext.unifiedsources#CreateSourceOperationInput for input. This kind of ambiguity can confuse developers calling this operation and can cause issues in code generators that use similar naming conventions to generate input types.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/unified-sources.smithy",
+            "line": 1404,
+            "column": 1
+        },
+        {
+            "id": "OperationNameAmbiguity",
+            "severity": "WARNING",
+            "shapeId": "com.amazon.semanticcontext.unifiedsources#CreateSourceOutput",
+            "message": "The name of this shape implies that it is the output of com.amazon.semanticcontext.unifiedsources#CreateSource, but that operation uses com.amazon.semanticcontext.unifiedsources#CreateSourceOperationOutput for output. This kind of ambiguity can confuse developers calling this operation and can cause issues in code generators that use similar naming conventions to generate output types.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/unified-sources.smithy",
+            "line": 1492,
+            "column": 1
+        },
+        {
+            "id": "OperationNameAmbiguity",
+            "severity": "WARNING",
+            "shapeId": "com.amazon.semanticcontext.unifiedsources#GetSourceOutput",
+            "message": "The name of this shape implies that it is the output of com.amazon.semanticcontext.unifiedsources#GetSource, but that operation uses com.amazon.semanticcontext.unifiedsources#GetSourceOperationOutput for output. This kind of ambiguity can confuse developers calling this operation and can cause issues in code generators that use similar naming conventions to generate output types.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/unified-sources.smithy",
+            "line": 1513,
+            "column": 1
+        },
+        {
+            "id": "OperationNameAmbiguity",
+            "severity": "WARNING",
+            "shapeId": "com.amazon.semanticcontext.grant#CreateGrantRequest",
+            "message": "The name of this shape implies that it is the input of com.amazon.semanticcontext.grant#CreateGrant, but that operation uses com.amazon.semanticcontext.grant#CreateGrantInput for input. This kind of ambiguity can confuse developers calling this operation and can cause issues in code generators that use similar naming conventions to generate input types.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/grant.smithy",
+            "line": 98,
+            "column": 1
+        },
+        {
+            "id": "PatternTrait",
+            "severity": "WARNING",
+            "shapeId": "com.amazon.semanticcontext.ontologygraph#FetchOntologyInput$sourceUrl",
+            "message": "A pattern trait is applied without a trailing '$', meaning only part of the string must match the regular expression. Explicitly anchoring regular expressions is preferable because it is more restrictive by default and does not require modelers to understand that Smithy patterns are not automatically anchored.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/ontology-graph.smithy",
+            "line": 367,
+            "column": 9
+        },
+        {
+            "id": "Service",
+            "severity": "WARNING",
+            "shapeId": "com.amazon.semanticcontext.ontologygraph#StringList",
+            "message": "Shape name `com.amazon.semanticcontext.ontologygraph#StringList` conflicts with `com.amazon.semanticcontext.ontologyinduction#StringList` in the `com.amazon.semanticcontext#ControlPlaneService` service closure. Shapes in the closure of a service should have case-insensitively unique names regardless of their namespaces. Use the `rename` property of the service to disambiguate shape names.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/ontology-graph.smithy",
+            "line": 148,
+            "column": 1
+        },
+        {
+            "id": "Service",
+            "severity": "WARNING",
+            "shapeId": "com.amazon.semanticcontext.ontologygraph#StringList",
+            "message": "Shape name `com.amazon.semanticcontext.ontologygraph#StringList` conflicts with `com.amazon.semanticcontext.unifiedsources#StringList` in the `com.amazon.semanticcontext#ControlPlaneService` service closure. Shapes in the closure of a service should have case-insensitively unique names regardless of their namespaces. Use the `rename` property of the service to disambiguate shape names.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/ontology-graph.smithy",
+            "line": 148,
+            "column": 1
+        },
+        {
+            "id": "Service",
+            "severity": "WARNING",
+            "shapeId": "com.amazon.semanticcontext.ontologyinduction#StringList",
+            "message": "Shape name `com.amazon.semanticcontext.ontologyinduction#StringList` conflicts with `com.amazon.semanticcontext.ontologygraph#StringList` in the `com.amazon.semanticcontext#ControlPlaneService` service closure. Shapes in the closure of a service should have case-insensitively unique names regardless of their namespaces. Use the `rename` property of the service to disambiguate shape names.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/ontology-induction.smithy",
+            "line": 1591,
+            "column": 1
+        },
+        {
+            "id": "Service",
+            "severity": "WARNING",
+            "shapeId": "com.amazon.semanticcontext.ontologyinduction#StringList",
+            "message": "Shape name `com.amazon.semanticcontext.ontologyinduction#StringList` conflicts with `com.amazon.semanticcontext.unifiedsources#StringList` in the `com.amazon.semanticcontext#ControlPlaneService` service closure. Shapes in the closure of a service should have case-insensitively unique names regardless of their namespaces. Use the `rename` property of the service to disambiguate shape names.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/ontology-induction.smithy",
+            "line": 1591,
+            "column": 1
+        },
+        {
+            "id": "Service",
+            "severity": "WARNING",
+            "shapeId": "com.amazon.semanticcontext.unifiedsources#StringList",
+            "message": "Shape name `com.amazon.semanticcontext.unifiedsources#StringList` conflicts with `com.amazon.semanticcontext.ontologygraph#StringList` in the `com.amazon.semanticcontext#ControlPlaneService` service closure. Shapes in the closure of a service should have case-insensitively unique names regardless of their namespaces. Use the `rename` property of the service to disambiguate shape names.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/unified-sources.smithy",
+            "line": 906,
+            "column": 1
+        },
+        {
+            "id": "Service",
+            "severity": "WARNING",
+            "shapeId": "com.amazon.semanticcontext.unifiedsources#StringList",
+            "message": "Shape name `com.amazon.semanticcontext.unifiedsources#StringList` conflicts with `com.amazon.semanticcontext.ontologyinduction#StringList` in the `com.amazon.semanticcontext#ControlPlaneService` service closure. Shapes in the closure of a service should have case-insensitively unique names regardless of their namespaces. Use the `rename` property of the service to disambiguate shape names.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/unified-sources.smithy",
+            "line": 906,
+            "column": 1
+        },
+        {
+            "id": "InputStringMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateFilter$dimension",
+            "message": "Every input-reachable string member must have @length on the member or its target (enums excepted; @pattern alone is not enough).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1600,
+            "column": 5
+        },
+        {
+            "id": "InputStringMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.unifiedsources#SparqlPredicatePolicy$key",
+            "message": "Every input-reachable string member must have @length on the member or its target (enums excepted; @pattern alone is not enough).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/unified-sources.smithy",
+            "line": 530,
+            "column": 5
+        },
+        {
+            "id": "InputStringMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateTimeRange$basePeriod",
+            "message": "Every input-reachable string member must have @length on the member or its target (enums excepted; @pattern alone is not enough).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1679,
+            "column": 5
+        },
+        {
+            "id": "InputStringMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#GetSegmentInput$segmentId",
+            "message": "Every input-reachable string member must have @length on the member or its target (enums excepted; @pattern alone is not enough).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 2339,
+            "column": 9
+        },
+        {
+            "id": "InputStringMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateTimeRange$calendar",
+            "message": "Every input-reachable string member must have @length on the member or its target (enums excepted; @pattern alone is not enough).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1685,
+            "column": 5
+        },
+        {
+            "id": "InputStringMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#CompileMetricsInput$entity",
+            "message": "Every input-reachable string member must have @length on the member or its target (enums excepted; @pattern alone is not enough).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1259,
+            "column": 5
+        },
+        {
+            "id": "InputStringMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateRevisionMap$key",
+            "message": "Every input-reachable string member must have @length on the member or its target (enums excepted; @pattern alone is not enough).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1541,
+            "column": 5
+        },
+        {
+            "id": "InputStringMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#ImportMetricsInput$dataSourceId",
+            "message": "Every input-reachable string member must have @length on the member or its target (enums excepted; @pattern alone is not enough).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 2604,
+            "column": 9
+        },
+        {
+            "id": "InputStringMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateFilter$field",
+            "message": "Every input-reachable string member must have @length on the member or its target (enums excepted; @pattern alone is not enough).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1611,
+            "column": 5
+        },
+        {
+            "id": "InputStringMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateTimeRange$end",
+            "message": "Every input-reachable string member must have @length on the member or its target (enums excepted; @pattern alone is not enough).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1673,
+            "column": 5
+        },
+        {
+            "id": "InputStringMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateMetricsInput$entity",
+            "message": "Every input-reachable string member must have @length on the member or its target (enums excepted; @pattern alone is not enough).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1259,
+            "column": 5
+        },
+        {
+            "id": "InputStringMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#ExportMetricsInput$dataSourceId",
+            "message": "Every input-reachable string member must have @length on the member or its target (enums excepted; @pattern alone is not enough).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 2713,
+            "column": 9
+        },
+        {
+            "id": "InputStringMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateSegment$polarity",
+            "message": "Every input-reachable string member must have @length on the member or its target (enums excepted; @pattern alone is not enough).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1532,
+            "column": 5
+        },
+        {
+            "id": "InputStringMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateTimeRange$period",
+            "message": "Every input-reachable string member must have @length on the member or its target (enums excepted; @pattern alone is not enough).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1676,
+            "column": 5
+        },
+        {
+            "id": "InputStringMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateCall$entity",
+            "message": "Every input-reachable string member must have @length on the member or its target (enums excepted; @pattern alone is not enough).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1259,
+            "column": 5
+        },
+        {
+            "id": "InputStringMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateTimeRange$reference",
+            "message": "Every input-reachable string member must have @length on the member or its target (enums excepted; @pattern alone is not enough).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1682,
+            "column": 5
+        },
+        {
+            "id": "InputStringMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateSegment$preset",
+            "message": "Every input-reachable string member must have @length on the member or its target (enums excepted; @pattern alone is not enough).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1524,
+            "column": 5
+        },
+        {
+            "id": "InputStringMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateGroupBy$field",
+            "message": "Every input-reachable string member must have @length on the member or its target (enums excepted; @pattern alone is not enough).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1560,
+            "column": 5
+        },
+        {
+            "id": "InputStringMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.unifiedsources#SparqlPredicateList$member",
+            "message": "Every input-reachable string member must have @length on the member or its target (enums excepted; @pattern alone is not enough).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/unified-sources.smithy",
+            "line": 526,
+            "column": 5
+        },
+        {
+            "id": "InputStringMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateParamMap$key",
+            "message": "Every input-reachable string member must have @length on the member or its target (enums excepted; @pattern alone is not enough).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1547,
+            "column": 5
+        },
+        {
+            "id": "InputStringMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#MetricReferenceList$member",
+            "message": "Every input-reachable string member must have @length on the member or its target (enums excepted; @pattern alone is not enough).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1492,
+            "column": 5
+        },
+        {
+            "id": "InputStringMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateSegment$segment",
+            "message": "Every input-reachable string member must have @length on the member or its target (enums excepted; @pattern alone is not enough).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1521,
+            "column": 5
+        },
+        {
+            "id": "InputStringMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateOrderByList$member",
+            "message": "Every input-reachable string member must have @length on the member or its target (enums excepted; @pattern alone is not enough).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1690,
+            "column": 5
+        },
+        {
+            "id": "InputStringMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateTimeRange$start",
+            "message": "Every input-reachable string member must have @length on the member or its target (enums excepted; @pattern alone is not enough).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1670,
+            "column": 5
+        },
+        {
+            "id": "InputNumberMissingRange",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#CompileMetricsInput$maxMembers",
+            "message": "Every input-reachable numeric member must have @range with both min and max on the member or its target (a member-level @range replaces the target's).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1288,
+            "column": 5
+        },
+        {
+            "id": "InputNumberMissingRange",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateCall$maxMembers",
+            "message": "Every input-reachable numeric member must have @range with both min and max on the member or its target (a member-level @range replaces the target's).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1288,
+            "column": 5
+        },
+        {
+            "id": "InputNumberMissingRange",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateMetricsInput$timeoutMs",
+            "message": "Every input-reachable numeric member must have @range with both min and max on the member or its target (a member-level @range replaces the target's).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1333,
+            "column": 9
+        },
+        {
+            "id": "InputNumberMissingRange",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateCall$limit",
+            "message": "Every input-reachable numeric member must have @range with both min and max on the member or its target (a member-level @range replaces the target's).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1285,
+            "column": 5
+        },
+        {
+            "id": "InputNumberMissingRange",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateMetricsInput$maxMembers",
+            "message": "Every input-reachable numeric member must have @range with both min and max on the member or its target (a member-level @range replaces the target's).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1288,
+            "column": 5
+        },
+        {
+            "id": "InputNumberMissingRange",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateSegment$expectedRevision",
+            "message": "Every input-reachable numeric member must have @range with both min and max on the member or its target (a member-level @range replaces the target's).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1536,
+            "column": 5
+        },
+        {
+            "id": "InputNumberMissingRange",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateMetricsInput$limit",
+            "message": "Every input-reachable numeric member must have @range with both min and max on the member or its target (a member-level @range replaces the target's).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1285,
+            "column": 5
+        },
+        {
+            "id": "InputNumberMissingRange",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#CompileMetricsInput$limit",
+            "message": "Every input-reachable numeric member must have @range with both min and max on the member or its target (a member-level @range replaces the target's).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1285,
+            "column": 5
+        },
+        {
+            "id": "InputNumberMissingRange",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateRevisionMap$value",
+            "message": "Every input-reachable numeric member must have @range with both min and max on the member or its target (a member-level @range replaces the target's).",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1542,
+            "column": 5
+        },
+        {
+            "id": "InputCollectionMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateCall$filters",
+            "message": "Every input-reachable list or map member must have @length on the member or its target.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1276,
+            "column": 5
+        },
+        {
+            "id": "InputCollectionMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateCall$segments",
+            "message": "Every input-reachable list or map member must have @length on the member or its target.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1264,
+            "column": 5
+        },
+        {
+            "id": "InputCollectionMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateCall$segmentGroups",
+            "message": "Every input-reachable list or map member must have @length on the member or its target.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1303,
+            "column": 5
+        },
+        {
+            "id": "InputCollectionMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#CompileMetricsInput$segmentGroups",
+            "message": "Every input-reachable list or map member must have @length on the member or its target.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1303,
+            "column": 5
+        },
+        {
+            "id": "InputCollectionMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateCall$orderBy",
+            "message": "Every input-reachable list or map member must have @length on the member or its target.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1282,
+            "column": 5
+        },
+        {
+            "id": "InputCollectionMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateCall$groupBy",
+            "message": "Every input-reachable list or map member must have @length on the member or its target.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1273,
+            "column": 5
+        },
+        {
+            "id": "InputCollectionMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateMetricsInput$metrics",
+            "message": "Every input-reachable list or map member must have @length on the member or its target.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1267,
+            "column": 5
+        },
+        {
+            "id": "InputCollectionMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#ImportMetricsInput$documents",
+            "message": "Every input-reachable list or map member must have @length on the member or its target.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 2598,
+            "column": 9
+        },
+        {
+            "id": "InputCollectionMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#CompileMetricsInput$metrics",
+            "message": "Every input-reachable list or map member must have @length on the member or its target.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1267,
+            "column": 5
+        },
+        {
+            "id": "InputCollectionMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateMetricsInput$expectedMetricRevisions",
+            "message": "Every input-reachable list or map member must have @length on the member or its target.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1292,
+            "column": 5
+        },
+        {
+            "id": "InputCollectionMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.unifiedsources#SparqlConfiguration$predicatePolicy",
+            "message": "Every input-reachable list or map member must have @length on the member or its target.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/unified-sources.smithy",
+            "line": 522,
+            "column": 5
+        },
+        {
+            "id": "InputCollectionMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#CompileMetricsInput$groupBy",
+            "message": "Every input-reachable list or map member must have @length on the member or its target.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1273,
+            "column": 5
+        },
+        {
+            "id": "InputCollectionMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateMetricsInput$segments",
+            "message": "Every input-reachable list or map member must have @length on the member or its target.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1264,
+            "column": 5
+        },
+        {
+            "id": "InputCollectionMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateMetricsInput$filters",
+            "message": "Every input-reachable list or map member must have @length on the member or its target.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1276,
+            "column": 5
+        },
+        {
+            "id": "InputCollectionMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateMetricsInput$segmentGroups",
+            "message": "Every input-reachable list or map member must have @length on the member or its target.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1303,
+            "column": 5
+        },
+        {
+            "id": "InputCollectionMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateMetricsInput$groupBy",
+            "message": "Every input-reachable list or map member must have @length on the member or its target.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1273,
+            "column": 5
+        },
+        {
+            "id": "InputCollectionMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateMetricsInput$orderBy",
+            "message": "Every input-reachable list or map member must have @length on the member or its target.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1282,
+            "column": 5
+        },
+        {
+            "id": "InputCollectionMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateCall$metrics",
+            "message": "Every input-reachable list or map member must have @length on the member or its target.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1267,
+            "column": 5
+        },
+        {
+            "id": "InputCollectionMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#ImportMetricsInput$loss",
+            "message": "Every input-reachable list or map member must have @length on the member or its target.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 2601,
+            "column": 9
+        },
+        {
+            "id": "InputCollectionMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateSegment$params",
+            "message": "Every input-reachable list or map member must have @length on the member or its target.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1527,
+            "column": 5
+        },
+        {
+            "id": "InputCollectionMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateFilter$values",
+            "message": "Every input-reachable list or map member must have @length on the member or its target.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1608,
+            "column": 5
+        },
+        {
+            "id": "InputCollectionMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateCall$expectedMetricRevisions",
+            "message": "Every input-reachable list or map member must have @length on the member or its target.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1292,
+            "column": 5
+        },
+        {
+            "id": "InputCollectionMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#CompileMetricsInput$filters",
+            "message": "Every input-reachable list or map member must have @length on the member or its target.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1276,
+            "column": 5
+        },
+        {
+            "id": "InputCollectionMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#CompileMetricsInput$expectedMetricRevisions",
+            "message": "Every input-reachable list or map member must have @length on the member or its target.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1292,
+            "column": 5
+        },
+        {
+            "id": "InputCollectionMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.unifiedsources#SparqlPredicateDeclaration$datatypes",
+            "message": "Every input-reachable list or map member must have @length on the member or its target.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/unified-sources.smithy",
+            "line": 546,
+            "column": 5
+        },
+        {
+            "id": "InputCollectionMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#CompileMetricsInput$orderBy",
+            "message": "Every input-reachable list or map member must have @length on the member or its target.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1282,
+            "column": 5
+        },
+        {
+            "id": "InputCollectionMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateSegmentGroup$segments",
+            "message": "Every input-reachable list or map member must have @length on the member or its target.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1514,
+            "column": 5
+        },
+        {
+            "id": "InputCollectionMissingLength",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#CompileMetricsInput$segments",
+            "message": "Every input-reachable list or map member must have @length on the member or its target.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1264,
+            "column": 5
+        },
+        {
+            "id": "InputDocumentNotAllowlisted",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateFilter$value",
+            "message": "Input-reachable document members are free-form JSON that no model constraint bounds. Tag the member @tags([\"bounded-at-runtime\"]) only once its handler enforces a size cap, and say so in its doc comment.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1617,
+            "column": 5
+        },
+        {
+            "id": "InputDocumentNotAllowlisted",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateFilterValueList$member",
+            "message": "Input-reachable document members are free-form JSON that no model constraint bounds. Tag the member @tags([\"bounded-at-runtime\"]) only once its handler enforces a size cap, and say so in its doc comment.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1643,
+            "column": 5
+        },
+        {
+            "id": "InputDocumentNotAllowlisted",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#DocumentList$member",
+            "message": "Input-reachable document members are free-form JSON that no model constraint bounds. Tag the member @tags([\"bounded-at-runtime\"]) only once its handler enforces a size cap, and say so in its doc comment.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 2286,
+            "column": 5
+        },
+        {
+            "id": "InputDocumentNotAllowlisted",
+            "severity": "SUPPRESSED",
+            "shapeId": "com.amazon.semanticcontext.metric#EvaluateParamMap$value",
+            "message": "Input-reachable document members are free-form JSON that no model constraint bounds. Tag the member @tags([\"bounded-at-runtime\"]) only once its handler enforces a size cap, and say so in its doc comment.",
+            "filename": "/Users/manojkumar/Desktop/AWS_COA_Demo/context-ontology-accelerator/models/src/main/smithy/metric-service.smithy",
+            "line": 1548,
+            "column": 5
+        }
+    ],
+    "version": "1.0"
+}

@@ -1,0 +1,31 @@
+# GetMetricResponseContent
+
+Result of retrieving a single metric definition. Without `view`, `model` for every kind and also `metric` for a raw SQL metric. With `view=metrics`, `metric` only, as v0.3.11: a metric of another kind is `NotFoundError`. With `view=models`, `model` only.
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**metric** | [**MetricDefinition**](MetricDefinition.md) |  | [optional] 
+**model** | [**Metric**](Metric.md) |  | [optional] 
+
+## Example
+
+```python
+from coa_control_plane_server.models.get_metric_response_content import GetMetricResponseContent
+
+# TODO update the JSON string below
+json = "{}"
+# create an instance of GetMetricResponseContent from a JSON string
+get_metric_response_content_instance = GetMetricResponseContent.from_json(json)
+# print the JSON string representation of the object
+print(GetMetricResponseContent.to_json())
+
+# convert the object into a dict
+get_metric_response_content_dict = get_metric_response_content_instance.to_dict()
+# create an instance of GetMetricResponseContent from a dict
+get_metric_response_content_from_dict = GetMetricResponseContent.from_dict(get_metric_response_content_dict)
+```
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

@@ -1,0 +1,20 @@
+{
+  "name": "metric-service",
+  "namedInputs": { "default": ["python"] },
+  "implicitDependencies": ["common", "context-manager", "metric-graph"],
+  "targets": {
+    "lint": {
+      "command": "uv run --no-sync ruff check packages/metric-service && uv run --no-sync ruff format --check packages/metric-service && uv run --no-sync mypy packages/metric-service/src --ignore-missing-imports --cache-dir packages/metric-service/.mypy_cache"
+    },
+    "test": {
+      "inputs": ["default", "^default", "smithyModels"],
+      "command": "COVERAGE_FILE=packages/metric-service/.coverage uv run --no-sync pytest packages/metric-service/tests/unit -m unit --tb=short --cov=packages/metric-service/src --cov-report=term-missing --cov-report=xml:packages/metric-service/coverage.xml --cov-fail-under=80 --junitxml=packages/metric-service/junit.xml -n 2"
+    },
+    "format": {
+      "command": "uv run --no-sync ruff format packages/metric-service"
+    },
+    "format:check": {
+      "command": "uv run --no-sync ruff format --check packages/metric-service"
+    }
+  }
+}

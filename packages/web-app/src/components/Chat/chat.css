@@ -1,0 +1,124 @@
+.streaming-cursor {
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  vertical-align: text-bottom;
+  background-color: var(--color-text-body-default, #000716);
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streaming-cursor {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+.chat-message-user {
+  display: flex;
+  justify-content: flex-end;
+  max-width: 900px;
+  margin-inline-start: auto;
+}
+
+.chat-message-user [class*="root_cdujn"]:not(#_):not(#_) {
+  flex-direction: row-reverse;
+}
+
+.chat-error-fallback {
+  padding: 8px 0;
+}
+
+.trace-step-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.trace-step-detail {
+  margin-left: 28px;
+  margin-top: 4px;
+}
+
+.trace-step-code {
+  font-size: 12px;
+  background: rgba(0, 0, 0, 0.04);
+  padding: 8px;
+  border-radius: 4px;
+  overflow: auto;
+  max-height: 200px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 4px 0 0;
+}
+
+.trace-step-children {
+  margin-left: 20px;
+  margin-top: 4px;
+}
+
+.shacl-warning-list {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+.shacl-warning-list li {
+  margin-bottom: 2px;
+  line-height: 1.35;
+}
+
+/* Body copy inside chat answer / alert blocks (was an inline style on each
+   <div>). Keeps the 14px/20px reading size consistent across the answer, the
+   blocked-answer warning, and the trust/rule-validation alerts. */
+.chat-answer-body {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* Small spacing above the rule-validation technical detail block. */
+.chat-detail-indent {
+  margin-top: 4px;
+}
+
+.coa-code-block {
+  padding: var(--space-scaled-s, 12px) var(--space-scaled-m, 16px);
+  background: var(--color-background-input-disabled, #7f7f7f0f);
+  border: 1px solid var(--color-border-divider-default, #7f7f7f33);
+  border-radius: var(--border-radius-container, 8px);
+  font-family: var(--font-family-monospace);
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--color-text-body-default, inherit);
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  overflow-x: auto;
+}
+
+/* A citation marker in an answer: a small numbered link to its source. */
+.chat-citation {
+  font-size: 0.75em;
+  margin-left: 1px;
+  line-height: 0;
+}
+
+.chat-citation-body {
+  white-space: pre-wrap;
+}
+
+.chat-citation-markdown {
+  font-size: 12px;
+  max-height: 320px;
+  overflow: auto;
+}

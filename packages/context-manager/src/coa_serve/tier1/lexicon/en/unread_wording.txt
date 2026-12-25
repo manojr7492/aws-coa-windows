@@ -1,0 +1,92 @@
+# Words that change what a fact means in a way no Tier 1 condition expresses: how often or how
+# much ("hardly", "twice"), when or whether it still holds ("stopped", "no longer", "recently"),
+# modality ("might", "want to"), and scoping words read as "in" ("outside", "apart from", "just").
+# A question holding one declines finally, so it goes to Tier 2 with no second Tier 1 guess.
+# A word that is a catalog value (a plan named "monthly") is that value, not wording. Verbs of change are not here:
+# aspect verbs are read with their verb complement (aspect_verbs.txt).
+# A metric's own trigger or preset word is never declined. List base forms; a word matches by its text or lemma.
+hardly
+barely
+scarcely
+rarely
+seldom
+sometimes
+occasionally
+often
+frequently
+usually
+always
+almost
+nearly
+twice
+thrice
+recently
+lately
+anymore
+longer
+might
+could
+would
+nobody
+not just
+outside
+apart
+used to
+other than
+# when the fact held, or how often ("once" before a verb is read structurally: verb_scoping_adverbs.txt)
+previously
+formerly
+originally
+initially
+ago
+hourly
+daily
+nightly
+weekly
+monthly
+quarterly
+yearly
+annually
+every day
+every week
+every month
+every year
+every night
+every weekend
+every morning
+every evening
+each day
+each week
+each month
+each year
+each night
+each weekend
+each morning
+each evening
+per day
+per week
+per month
+per year
+per night
+per weekend
+per morning
+per evening
+last day
+last week
+last month
+last year
+last night
+last weekend
+last morning
+last evening
+past day
+past week
+past month
+past year
+past night
+past weekend
+past morning
+past evening
+fail to
+yet to
+nowhere

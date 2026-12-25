@@ -1,0 +1,118 @@
+import { Command as $Command } from "@smithy/smithy-client";
+import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
+import type { ControlPlaneServiceClientResolvedConfig, ServiceInputTypes, ServiceOutputTypes } from "../ControlPlaneServiceClient";
+import type { DryRunRulesInput, DryRunRulesOutput } from "../models/models_0";
+/**
+ * @public
+ */
+export type { __MetadataBearer };
+export { $Command };
+/**
+ * @public
+ *
+ * The input for {@link DryRunRulesCommand}.
+ */
+export interface DryRunRulesCommandInput extends DryRunRulesInput {
+}
+/**
+ * @public
+ *
+ * The output of {@link DryRunRulesCommand}.
+ */
+export interface DryRunRulesCommandOutput extends DryRunRulesOutput, __MetadataBearer {
+}
+declare const DryRunRulesCommand_base: {
+    new (input: DryRunRulesCommandInput): import("@smithy/smithy-client").CommandImpl<DryRunRulesCommandInput, DryRunRulesCommandOutput, ControlPlaneServiceClientResolvedConfig, ServiceInputTypes, ServiceOutputTypes>;
+    new (input: DryRunRulesCommandInput): import("@smithy/smithy-client").CommandImpl<DryRunRulesCommandInput, DryRunRulesCommandOutput, ControlPlaneServiceClientResolvedConfig, ServiceInputTypes, ServiceOutputTypes>;
+    getEndpointParameterInstructions(): import("@smithy/middleware-endpoint").EndpointParameterInstructions;
+};
+/**
+ * Validate one or more Rules against a bounded SAMPLE of the namespace's data
+ * WITHOUT publishing or enabling them. Non-destructive: never mutates Rule
+ * status or the published SHACL artifacts. Pass a single ruleId to preview one
+ * Rule, or omit it to dry-run all PENDING_REVIEW Rules in the namespace
+ * (reviewer batch). Async — returns a job handle to poll via GetDryRunRulesJob.
+ * @example
+ * Use a bare-bones client and the command you need to make an API call.
+ * ```javascript
+ * import { ControlPlaneServiceClient, DryRunRulesCommand } from "@coa/control-plane-client"; // ES Modules import
+ * // const { ControlPlaneServiceClient, DryRunRulesCommand } = require("@coa/control-plane-client"); // CommonJS import
+ * // import type { ControlPlaneServiceClientConfig } from "@coa/control-plane-client";
+ * const config = {}; // type is ControlPlaneServiceClientConfig
+ * const client = new ControlPlaneServiceClient(config);
+ * const input = { // DryRunRulesInput
+ *   namespaceId: "STRING_VALUE", // required
+ *   ruleId: "STRING_VALUE",
+ *   sampleLimit: Number("int"),
+ *   clientToken: "STRING_VALUE",
+ * };
+ * const command = new DryRunRulesCommand(input);
+ * const response = await client.send(command);
+ * // { // DryRunRulesOutput
+ * //   jobId: "STRING_VALUE", // required
+ * //   status: "STRING_VALUE", // required
+ * // };
+ *
+ * ```
+ *
+ * @param DryRunRulesCommandInput - {@link DryRunRulesCommandInput}
+ * @returns {@link DryRunRulesCommandOutput}
+ * @see {@link DryRunRulesCommandInput} for command's `input` shape.
+ * @see {@link DryRunRulesCommandOutput} for command's `response` shape.
+ * @see {@link ControlPlaneServiceClientResolvedConfig | config} for ControlPlaneServiceClient's `config` shape.
+ *
+ * @throws {@link NotFoundError} (client fault)
+ *  Returned with HTTP 404 when the requested resource does not exist.
+ *
+ * @throws {@link ServiceUnavailableError} (server fault)
+ *  Returned with HTTP 503 when the service, or a required dependency (including
+ * one it needs to handle the request safely), is temporarily unavailable. For
+ * example, a create that
+ * carries a `clientToken` fails closed with this error when the retry-safety
+ * store cannot be reached, rather than risk running the create twice. Retry
+ * the request (with the same `clientToken`) after a backoff.
+ *
+ * @throws {@link ValidationError} (client fault)
+ *  Standard error structure. The metric operations, and any operation whose error body carries `code`, answer with
+ * `X-Amzn-ErrorType` naming the shape, which a restJson1 client reads before a body `code` member: the client raises
+ * the modelled type, and `code` stays the reason.
+ *
+ * @throws {@link InternalServerError} (server fault)
+ *  Returned with HTTP 500 when the service fails unexpectedly. The message is a
+ * fixed, generic description; the underlying cause is logged, never returned.
+ *
+ * @throws {@link ControlPlaneServiceServiceException}
+ * <p>Base exception class for all service exceptions from ControlPlaneService service.</p>
+ *
+ *
+ * @example Start a dry-run of all pending Rules against sampled data
+ * ```javascript
+ * //
+ * const input = {
+ *   namespaceId: "8e1eaf86-6e9b-4cf4-91a7-285c74b485c0"
+ * };
+ * const command = new DryRunRulesCommand(input);
+ * const response = await client.send(command);
+ * /* response is
+ * {
+ *   jobId: "a1b2c3d4-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+ *   status: "pending"
+ * }
+ * *\/
+ * ```
+ *
+ * @public
+ */
+export declare class DryRunRulesCommand extends DryRunRulesCommand_base {
+    /** @internal type navigation helper, not in runtime. */
+    protected static __types: {
+        api: {
+            input: DryRunRulesInput;
+            output: DryRunRulesOutput;
+        };
+        sdk: {
+            input: DryRunRulesCommandInput;
+            output: DryRunRulesCommandOutput;
+        };
+    };
+}

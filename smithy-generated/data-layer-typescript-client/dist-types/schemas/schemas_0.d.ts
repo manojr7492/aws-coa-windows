@@ -1,0 +1,65 @@
+import { TypeRegistry } from "@smithy/core/schema";
+import type { StaticErrorSchema, StaticOperationSchema, StaticStructureSchema } from "@smithy/types";
+export declare var DataLayerServiceServiceException$: StaticErrorSchema;
+export declare var AccessDeniedError$: StaticErrorSchema;
+export declare var InternalServerError$: StaticErrorSchema;
+export declare var ServiceUnavailableError$: StaticErrorSchema;
+export declare var ValidationError$: StaticErrorSchema;
+export declare var DataSourceUnavailableError$: StaticErrorSchema;
+export declare var NamespaceNotFoundError$: StaticErrorSchema;
+export declare var NoResultError$: StaticErrorSchema;
+export declare var OntologyNotPublishedError$: StaticErrorSchema;
+export declare var QueryRejectedError$: StaticErrorSchema;
+export declare var QueryTimeoutError$: StaticErrorSchema;
+export declare var QueryTranslationError$: StaticErrorSchema;
+export declare var RateLimitExceededError$: StaticErrorSchema;
+export declare var VKGExecutionError$: StaticErrorSchema;
+/**
+ * TypeRegistry instances containing modeled errors.
+ * @internal
+ *
+ */
+export declare const errorTypeRegistries: TypeRegistry[];
+export declare var ValidationLoss$: StaticStructureSchema;
+export declare var ValidationRefusal$: StaticStructureSchema;
+export declare var Citation$: StaticStructureSchema;
+export declare var Clarification$: StaticStructureSchema;
+export declare var ClarificationAnswer$: StaticStructureSchema;
+export declare var ClarificationOption$: StaticStructureSchema;
+export declare var ConfidenceScore$: StaticStructureSchema;
+export declare var ConformanceWarning$: StaticStructureSchema;
+export declare var DescribeSchemaInput$: StaticStructureSchema;
+export declare var DescribeSchemaOutput$: StaticStructureSchema;
+export declare var DimensionFilter$: StaticStructureSchema;
+export declare var DroppedResult$: StaticStructureSchema;
+export declare var Entity$: StaticStructureSchema;
+export declare var GraphContext$: StaticStructureSchema;
+export declare var GraphTraverseInput$: StaticStructureSchema;
+export declare var GraphTraverseOutput$: StaticStructureSchema;
+export declare var KBSearchInput$: StaticStructureSchema;
+export declare var KBSearchOutput$: StaticStructureSchema;
+export declare var LlmModelUsage$: StaticStructureSchema;
+export declare var LlmUsageMetrics$: StaticStructureSchema;
+export declare var QueryInput$: StaticStructureSchema;
+export declare var QueryOutput$: StaticStructureSchema;
+export declare var QueryResult$: StaticStructureSchema;
+export declare var Relationship$: StaticStructureSchema;
+export declare var RunSparqlQueryInput$: StaticStructureSchema;
+export declare var RunSparqlQueryOutput$: StaticStructureSchema;
+export declare var SchemaClass$: StaticStructureSchema;
+export declare var SchemaProperty$: StaticStructureSchema;
+export declare var SqlSource$: StaticStructureSchema;
+export declare var StructuredRow$: StaticStructureSchema;
+export declare var SubAnswer$: StaticStructureSchema;
+export declare var SubQuestion$: StaticStructureSchema;
+export declare var SupportingContent$: StaticStructureSchema;
+export declare var TaskPlan$: StaticStructureSchema;
+export declare var TraceStep$: StaticStructureSchema;
+export declare var TranslateSPARQLInput$: StaticStructureSchema;
+export declare var TranslateSPARQLOutput$: StaticStructureSchema;
+export declare var DescribeSchema$: StaticOperationSchema;
+export declare var GraphTraverse$: StaticOperationSchema;
+export declare var KBSearch$: StaticOperationSchema;
+export declare var Query$: StaticOperationSchema;
+export declare var RunSparqlQuery$: StaticOperationSchema;
+export declare var TranslateSPARQL$: StaticOperationSchema;

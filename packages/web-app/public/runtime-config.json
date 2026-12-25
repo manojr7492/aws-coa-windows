@@ -1,0 +1,11 @@
+{
+  "region": "us-east-1",
+  "authority": "http://localhost/LOCAL",
+  "clientId": "LOCAL_DEV_CLIENT",
+  "groupClaim": "groups",
+  "scope": "openid email profile",
+  "apiEndpoint": "/api",
+  "serveRuntimeArn": "",
+  "version": "0.1.0",
+  "evaluatePanel": false
+}

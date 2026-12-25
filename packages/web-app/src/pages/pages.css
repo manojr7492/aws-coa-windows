@@ -1,0 +1,49 @@
+/* Shared page-level styles. Component-scoped rules stay next to their
+   component (see components/Chat/chat.css). */
+
+/* Preserve newlines in text the server formatted deliberately — registration
+   errors are numbered lists carrying the exact value to paste into a trust
+   policy, and HTML collapses them into one run-on line without this. The wrap
+   rule keeps a long ARN inside the container instead of overflowing it. */
+.coa-preserve-newlines {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* A bulleted list set flush inside a dialog, card or panel: no margins, the
+   bullets in a narrow indent (the Ontology designer's lists of terms, ops and
+   changes). */
+.coa-compact-list {
+  margin: 0;
+  padding-inline-start: 18px;
+}
+
+/* A query or definition shown as written: its line breaks kept, a long line
+   wrapped, and no margin inside its code box. */
+.coa-definition-text {
+  white-space: pre-wrap;
+  margin: 0;
+}
+
+/* The same in a code cell, in a monospace font. */
+.coa-definition-code {
+  font-family: monospace;
+  white-space: pre-wrap;
+}
+
+/* A bulleted list inside an alert or a help block: no top margin, indented
+   like the surrounding text. */
+.coa-compact-list {
+  margin: 0;
+  padding-inline-start: 1.2em;
+}
+
+/* Text for screen readers only (a button's hint, read with the button). */
+.coa-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

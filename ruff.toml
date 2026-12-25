@@ -1,0 +1,29 @@
+line-length = 120
+target-version = "py312"
+# workshop/ is MIT-0 content re-synced from Workshop Studio; not ours to lint or reformat.
+extend-exclude = ["workshop"]
+[lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "D"]
+# Zero violations when switched on: constant comparisons and asserts (PLR0133, PLW0129, PT015), an assignment inside
+# an assert (RUF018), dead or redundant statements (PIE790, PIE794, PIE796, PIE804, PLW0120, PLW0127, PLW0128), pytest
+# misuse (PT010, PT014, PT024-7) and a blanket `# noqa` without a rule code (PGH004).
+extend-select = [
+  "PGH004", "PIE790", "PIE794", "PIE796", "PIE804", "PLR0133", "PLW0120", "PLW0127", "PLW0128", "PLW0129",
+  "PT010", "PT014", "PT015", "PT024", "PT025", "PT026", "PT027", "RUF018",
+]
+
+[lint.pydocstyle]
+convention = "google"
+
+[lint.per-file-ignores]
+# Docstrings (D) are required only on distributed library/service code under src/
+# and deployed handlers. Tests, demos, and dev scripts are exempt.
+"**/tests/**" = ["E402", "D"]
+"**/test/**" = ["D"]
+"**/demo/**" = ["D"]
+"**/demos/**" = ["D"]
+"**/scripts/**" = ["D"]
+# Benchmark strategies embed verbatim LLM prompt literals. Reflowing them to fit
+# the line limit would change the bytes sent to the model and break run-to-run
+# comparability, so E501 is exempt here too.
+"benchmarks/**" = ["D", "E501"]

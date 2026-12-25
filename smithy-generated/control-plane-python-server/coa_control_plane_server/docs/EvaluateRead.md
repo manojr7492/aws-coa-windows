@@ -1,0 +1,13 @@
+# EvaluateRead
+
+A read EvaluateMetrics serves besides metric evaluation.
+
+## Enum
+
+* `COUNT` (value: `'count'`)
+
+* `MEMBERS` (value: `'members'`)
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
